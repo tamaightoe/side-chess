@@ -21,6 +21,7 @@ mod game;
 mod home;
 mod keys;
 mod native;
+mod openings;
 mod pack;
 #[cfg_attr(not(target_os = "macos"), path = "present_other.rs")]
 mod present;

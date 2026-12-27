@@ -55,6 +55,7 @@ Thanks for helping. Anyone can open an issue or a pull request.
 | `app/src/replay.rs` | The saved-games list and replay (R) |
 | `app/src/engine.rs` | Optional Stockfish move ratings (a separate program, never bundled) |
 | `app/src/threats.rs` | Threat arrows (X) |
+| `app/src/openings.rs` | Opening names, found by position in `app/openings/openings.bin` (built from `openings.tsv`, the lichess list, CC0, by `cargo run --release --example gen_openings`) |
 | `app/src/present_other.rs` | Showing frames on Windows and Linux |
 | `app/build.rs` | Bakes pieces and text from the system's fonts at build time |
 | `app/packs/` | Looks ("packs"); see `app/packs/README.md` |

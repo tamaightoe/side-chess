@@ -27,6 +27,7 @@ On Windows the script closes a running copy first. On a Mac, quit a running copy
   - `fen:`, `check:`, `moves:` (the game so far), `note:` (an error about your last move, if any)
   - `legal:` every legal move for the side to move, in standard notation
   - a text board (uppercase = white, lowercase = black)
+  - `opening:` the last line, the opening's ECO code and name (like `B20 Sicilian Defense`), empty when the game is not in the list (apps before 0.8.0 have no such line)
 - `~/.side-chess/claude_move.txt`: write exactly one move here, like `Nf6` or `g8f6`. The app plays it within a second and deletes the file.
 - `touch ~/.side-chess/shot` makes the app save a screenshot to `~/.side-chess/screen.png` if you want to see the board.
 

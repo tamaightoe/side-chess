@@ -486,6 +486,8 @@ pub fn frame(cv: &mut Canvas<'_>, g: &Game, v: &View) {
         txt.draw(cv, "r14", &g.note, BX, fy + 24.0, th.error);
     } else if !g.hint.is_empty() {
         txt.draw(cv, "r14", &g.hint, BX, fy + 24.0, th.error);
+    } else if let Some(name) = g.opening() {
+        txt.draw(cv, "r14", name, BX, fy + 24.0, th.muted);
     }
     if let Some(pk) = v
         .replay

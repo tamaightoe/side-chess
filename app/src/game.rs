@@ -179,6 +179,12 @@ impl Game {
         self.promotion = None;
     }
 
+    /// The opening name for the game so far (see `openings.rs`), if it is in the list.
+    pub fn opening(&self) -> Option<&'static str> {
+        let before: Vec<Chess> = self.history.iter().take(40).map(|h| h.0.clone()).collect();
+        crate::openings::of_game(&before, &self.pos)
+    }
+
     pub fn play(&mut self, m: &Move) {
         self.promotion = None;
         let san = San::from_move(&self.pos, m).to_string();
@@ -387,11 +393,13 @@ pub fn state_text(g: &Game) -> String {
         .map(|m| San::from_move(pos, m).to_string())
         .collect();
     format!(
-        "turn: {turn}\nfen: {fen}\ncheck: {}\nmoves: {}\nnote: {}\nlegal: {}\n\n{board}",
+        // `opening:` is last so the line numbers of the lines above never move
+        "turn: {turn}\nfen: {fen}\ncheck: {}\nmoves: {}\nnote: {}\nlegal: {}\n\n{board}opening: {}\n",
         pos.is_check(),
         move_list(&g.sans),
         g.note,
         legal.join(" "),
+        g.opening().unwrap_or(""),
     )
 }
 
@@ -666,6 +674,26 @@ mod tests {
             .unwrap()
             .starts_with("Draw."));
         assert!(game_over(&Chess::default(), Side::White).is_none());
+    }
+
+    #[test]
+    fn the_opening_is_named_in_the_window_and_in_state_txt_last() {
+        setup();
+        let mut g = Game::new();
+        assert_eq!(g.opening(), None);
+        assert!(state_text(&g).ends_with("opening: \n"));
+        for (a, b) in [("e2", "e4"), ("c7", "c5")] {
+            let m = legal_to(&g.pos, s(a), s(b)).unwrap();
+            g.play(&m);
+        }
+        assert_eq!(g.opening(), Some("B20 Sicilian Defense"));
+        let t = state_text(&g);
+        assert!(t.ends_with("opening: B20 Sicilian Defense\n"));
+        // the first five lines the watch script reads keep their places
+        assert!(t.lines().nth(3).unwrap().starts_with("moves:"));
+        assert!(t.lines().nth(4).unwrap().starts_with("note:"));
+        g.undo();
+        assert_eq!(g.opening(), None, "back to the start");
     }
 
     #[test]
